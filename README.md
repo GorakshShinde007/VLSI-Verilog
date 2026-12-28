@@ -59,7 +59,7 @@ VLSI-Verilog/
 
 | No. | Design | Status |
 |-----|--------|--------|
-| 01 | AND Gate | Pending |
+| 01 | [AND Gate](A_Basic_Gates/01_AND_Gate) | ✅ Simulated |
 | 02 | OR Gate | Pending |
 | 03 | NOT Gate | Pending |
 | 04 | NAND Gate | Pending |
