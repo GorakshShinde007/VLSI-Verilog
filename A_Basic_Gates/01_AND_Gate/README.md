@@ -1,160 +1,106 @@
-\# AND Gate
+\[← VLSI-Verilog](../../README.md)　/　\[Basic gates](../)　/　01
 
 
 
-!\[Verilog](https://img.shields.io/badge/Verilog-HDL-blue)
+!\[Two switches set to 1 feed an AND gate and light LED0 on the Basys 3.](images/and-gate.png)
 
-!\[Simulation](https://img.shields.io/badge/Simulation-Passed-brightgreen)
 
-!\[RTL](https://img.shields.io/badge/RTL-Elaborated-success)
 
+\*\*LED0 lights only when both switches are on.\*\* Turn either switch off and the LED goes dark.
 
 
-\## 1. Description
 
+\[Verilog design](and\_gate.v) · \[Testbench](and\_gate\_tb.v) · \[Pin constraints](and\_gate.xdc)
 
 
-The AND gate is a fundamental digital logic gate that
 
-produces a HIGH output only when both inputs are HIGH.
+\## From switches to logic
 
 
 
-\## 2. Boolean Expression
+One line of Verilog implements \*\*Y = A · B\*\*.
 
 
 
-$$Y = A \\cdot B$$
+```verilog
 
+assign y = a \& b;
 
+```
 
-\## 3. Truth Table
 
 
+!\[Vivado elaborated RTL showing a and b connected to RTL\_AND and its output y.](images/vivado-rtl.webp)
 
-| A | B | Y |
 
-|:-:|:-:|:-:|
 
-| 0 | 0 | 0 |
+\## Reading the waveform
 
-| 0 | 1 | 0 |
 
-| 1 | 0 | 0 |
 
-| 1 | 1 | 1 |
+\*\*4 of 4 input combinations matched the truth table.\*\* At 20 ns, `a` rises while `b` falls, so `y` stays low. At 30 ns, `b` rises while `a` is still high, so `y` goes high.
 
 
 
-\## 4. Design Specifications
+!\[Vivado behavioral simulation showing y high only from 30 to 40 ns.](images/vivado-waveform.png)
 
 
 
-| Parameter | Details |
+| Time (ns) | a | b | Expected y | Observed y |
 
-|-----------|---------|
+|:---------:|:-:|:-:|:----------:|:----------:|
 
-| HDL | Verilog |
+| 0–10      | 0 | 0 | 0 | 0 |
 
-| Modeling Style | Dataflow |
+| 10–20     | 0 | 1 | 0 | 0 |
 
-| Circuit Type | Combinational |
+| 20–30     | 1 | 0 | 0 | 0 |
 
-| FPGA Board | Basys 3 |
+| \*\*30–40\*\* | \*\*1\*\* | \*\*1\*\* | \*\*1\*\* | \*\*1\*\* |
 
-| FPGA Family | Artix-7 |
 
-| Software | AMD Vivado |
 
-| Inputs | 2 |
+\## Try it on the Basys 3
 
-| Outputs | 1 |
 
 
+| Board component | Port | FPGA pin | Direction |
 
-\## 5. Source Files
+|:--------------|:----:|:--------:|:----------|
 
+| SW0 | `a` | V17 | Input |
 
+| SW1 | `b` | V16 | Input |
 
-| File | Description |
+| LED0 | `y` | U16 | Output |
 
-|------|-------------|
 
-| \[and\_gate.v](and\_gate.v) | RTL Design |
 
-| \[and\_gate\_tb.v](and\_gate\_tb.v) | Testbench |
+<details>
 
-| \[and\_gate.xdc](and\_gate.xdc) | FPGA Constraints |
+<summary><strong>Reproduce the simulation in Vivado</strong></summary>
 
 
 
-\## 6. RTL Schematic
+1\. Create an RTL project for the Basys 3 (`xc7a35tcpg236-1`).
 
+2\. Add \[and\_gate.v](and\_gate.v) to \*\*Design Sources\*\* and \[and\_gate.xdc](and\_gate.xdc) to \*\*Constraints\*\*. Set `and\_gate` as the design top.
 
+3\. Add \[and\_gate\_tb.v](and\_gate\_tb.v) to \*\*Simulation Sources\*\* and set `and\_gate\_tb` as the simulation top.
 
-!\[RTL Schematic](images/rtl\_schematic.png)
+4\. Select \*\*Run Simulation → Run Behavioral Simulation\*\*. Run for 40 ns and select \*\*Zoom Fit\*\*.
 
+5\. Compare the signals with the table above. To inspect the logic, open \*\*RTL Analysis → Open Elaborated Design → Schematic\*\*.
 
 
-\## 7. Simulation Waveform
 
+</details>
 
 
-!\[Simulation Waveform](images/simulation\_waveform.png)
 
+\*\*Verified in Vivado\*\* · RTL elaboration and behavioral simulation  
 
+\*\*Pending\*\* · Synthesis and physical board testing
 
-\## 8. Simulation Results
 
-
-
-| Time (ns) | A | B | Expected | Actual | Status |
-
-|-----------|---|---|----------|--------|--------|
-
-| 0–10 | 0 | 0 | 0 | 0 | Pass |
-
-| 10–20 | 0 | 1 | 0 | 0 | Pass |
-
-| 20–30 | 1 | 0 | 0 | 0 | Pass |
-
-| 30–40 | 1 | 1 | 1 | 1 | Pass |
-
-
-
-\*\*Test Cases Passed: 4/4\*\*
-
-
-
-\## 9. FPGA Pin Mapping
-
-
-
-| Signal | Direction | Board Component | FPGA Pin |
-
-|--------|-----------|-----------------|----------|
-
-| a | Input | SW0 | V17 |
-
-| b | Input | SW1 | V16 |
-
-| y | Output | LED0 | U16 |
-
-
-
-\## 10. Verification Status
-
-
-
-\- \[x] RTL Design
-
-\- \[x] Testbench
-
-\- \[x] Behavioral Simulation
-
-\- \[x] RTL Elaboration
-
-\- \[ ] Synthesis
-
-\- \[ ] Hardware Verification
 
