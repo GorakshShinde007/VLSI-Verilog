@@ -27,3 +27,5 @@ build/
 .vscode/
 .DS_Store
 Thumbs.db*.png.png
+
+*.png.png
