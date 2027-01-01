@@ -14,18 +14,24 @@ The bitwise OR operator `|` implements **Y = A + B** for these one-bit inputs. I
 assign y = a | b;
 ```
 
-## What to look for in the waveform
+## RTL schematic
 
-Watch **20 ns**. The testbench switches from `01` to `10` in a single assignment. The high input changes from `b` to `a`, so `y` should stay high across the transition in the RTL simulation.
+![Vivado RTL OR gate](images/vivado-rtl.webp)
 
-| Time (ns) | a | b | Expected y | LED0 |
-|:---------:|:-:|:-:|:----------:|:----:|
-| 0–10 | 0 | 0 | **0** | Off |
-| 10–20 | 0 | 1 | **1** | On |
-| 20–30 | 1 | 0 | **1** | On |
-| 30–40 | 1 | 1 | **1** | On |
+## Reading the waveform
+
+**All four input combinations matched the truth table in the supplied waveform.** Watch **20 ns**. The testbench switches from `01` to `10` in a single assignment. The high input changes from `b` to `a`, so `y` should stay high across the transition in the RTL simulation.
+
+| Time (ns) | a | b | Expected y | Observed y | LED0 |
+|:---------:|:-:|:-:|:----------:|:----------:|:----:|
+| 0–10 | 0 | 0 | **0** | 0 | Off |
+| 10–20 | 0 | 1 | **1** | 1 | On |
+| 20–30 | 1 | 0 | **1** | 1 | On |
+| 30–40 | 1 | 1 | **1** | 1 | On |
 
 The testbench compares each output with the truth table after 10 ns. A passing run prints `PASS - all four inputs verified` at 40 ns.
+
+![Vivado behavioral simulation](images/vivado-waveform.png)
 
 ## Try it on the Basys 3
 
@@ -48,6 +54,8 @@ For manual setup, add `or_gate.v` under Design Sources, `or_gate_tb.v` under Sim
 
 </details>
 
-**Pending** · Vivado simulation, RTL elaboration, synthesis and physical board testing
+**Verified in Vivado** · RTL elaboration and behavioral waveform (4/4 cases)
+
+**Pending** · Synthesis and physical board testing
 
 [← Previous gate · AND](../01_AND_Gate/)
